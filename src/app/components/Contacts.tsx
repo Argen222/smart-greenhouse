@@ -1,9 +1,16 @@
-import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone, Send, type LucideIcon } from "lucide-react";
 import { contacts, phoneLink, whatsappLink } from "@/app/data/contacts";
 
 const { phones, whatsapp, telegram, instagram, email, address, hours } = contacts;
 
-const cards = [
+interface ContactCard {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  href?: string;
+}
+
+const allCards: ContactCard[] = [
   ...phones.map((phone) => ({
     icon: Phone,
     label: "Телефон",
@@ -21,7 +28,9 @@ const cards = [
   { icon: Mail, label: "Почта", value: email, href: `mailto:${email}` },
   { icon: MapPin, label: "Адрес", value: address },
   { icon: Clock, label: "Время работы", value: hours },
-].filter((card) => card.value);
+];
+
+const cards = allCards.filter((card) => card.value);
 
 export function Contacts() {
   return (
