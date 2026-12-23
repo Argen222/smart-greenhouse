@@ -4,6 +4,8 @@ import { Dashboard } from "@/app/components/Dashboard";
 import { Controls } from "@/app/components/Controls";
 import { Monitoring } from "@/app/components/Monitoring";
 import { Plants } from "@/app/components/Plants";
+import { Services } from "@/app/components/Services";
+import { Contacts } from "@/app/components/Contacts";
 
 export const router = createBrowserRouter([
   {
@@ -14,6 +16,8 @@ export const router = createBrowserRouter([
       { path: "controls", Component: Controls },
       { path: "monitoring", Component: Monitoring },
       { path: "plants", Component: Plants },
+      { path: "services", Component: Services },
+      { path: "contacts", Component: Contacts },
     ],
   },
 ], {
