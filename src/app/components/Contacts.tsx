@@ -1,10 +1,15 @@
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { contacts, phoneLink, whatsappLink } from "@/app/data/contacts";
 
-const { phone, whatsapp, telegram, instagram, email, address, hours } = contacts;
+const { phones, whatsapp, telegram, instagram, email, address, hours } = contacts;
 
 const cards = [
-  { icon: Phone, label: "Телефон", value: phone, href: phoneLink(phone) },
+  ...phones.map((phone) => ({
+    icon: Phone,
+    label: "Телефон",
+    value: phone,
+    href: phoneLink(phone),
+  })),
   { icon: MessageCircle, label: "WhatsApp", value: whatsapp, href: whatsappLink(whatsapp) },
   { icon: Send, label: "Telegram", value: telegram && `@${telegram}`, href: `https://t.me/${telegram}` },
   {
@@ -50,7 +55,7 @@ export function Contacts() {
 
           return href ? (
             <a
-              key={label}
+              key={value}
               href={href}
               {...(href.startsWith("https:") && { target: "_blank", rel: "noreferrer" })}
               className={`${className} hover:border-green-400 hover:shadow-lg transition-all`}
@@ -58,7 +63,7 @@ export function Contacts() {
               {content}
             </a>
           ) : (
-            <div key={label} className={className}>
+            <div key={value} className={className}>
               {content}
             </div>
           );
